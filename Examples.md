@@ -48,6 +48,35 @@ In this case, the log file that is generated is displayed on the terminal prompt
 
 Finally, we must link to the corruption library `-L$FLIPIT_PAHT/lib -lcorrupt` when creating the executable.
 
+Running the script ./testPass.sh will generate output similar to
+```
+Function Name: work
+------------------------------------------------------------------------------
+#0	Arithmetic	Value	  store i32 %call_corruptIntData_32bit, i32* %a.addr, align 4
+#1	Arithmetic	Value	  store i32 %call_corruptIntData_32bit1, i32* %b.addr, align 4
+#2	Arithmetic	Result	/home/aperson40/Documents/FlipIt/examples/work.c:3
+#3	Arithmetic	Result	/home/aperson40/Documents/FlipIt/examples/work.c:3
+#4	Arithmetic	Result	/home/aperson40/Documents/FlipIt/examples/work.c:3
+Fault injector seed: 7
+
+/*********************************Start**************************************/
+
+Successfully injected 32-bit Integer Data error!!
+Rank: 0
+Total # faults injected: 1
+Bit position is: 11
+Index of the fault site: 0
+Fault site probability: 9.500000e-01
+Chosen random probability is: 2.664442e-01
+Attempts since last injection: 1
+
+/*********************************End**************************************/
+Should be corrupted: 2 + 2 = 2052
+```
+
+On execution of `FLIPIT_Init` the supplied fault injection seed is displayed for purposes of reproducibility. On every injection information about FlipIt's local injection state, fault site location, and injection properties are displayed. This information from several runs can be used for visualization to look for patterns that can show susceptible sections of code. The file line of output shows the corrupted computation of 2 + 2. This sum is off by 2048, which is 2^11 exactly the bit that was flipped from 0 to 1 in the store of the argument to the stack frame for the function.
+
+
 
 ## Sequential
 ### Matmul
@@ -101,6 +130,12 @@ The configuration file `config.py` is used by `flipit-cc` and sets all the compi
 When `matmul.c` is compiled by either method, `matmul.c.LLVM.txt` is generated. This is a log file that is used by the [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) to generate and visualize statistics based on fault injection runs. For more information about this see the [Analysis]() wiki page.
 
 ### Countdown
+
+This example's code is exactly that of [Matmul]() with the exception of
+```
+ FLIPIT_CountdownTimer(125);
+```
+This routine instructs FlipIt to forgo the calculation of probabilities at each fault site and instead decrement a counter counting down until an injection. In this case, we iterate over 125 fault sites before we make an injection. If the code is compiled with `-singleInj 1`, this will be the only injection, but if it is compiled with `-singleInj 0`, then there will be an injection every 125 fault sites for the duration of the program while FlipIt's state is set to `FLIPIT_ON`.
 
 ## MPI
 ### Jacobi
