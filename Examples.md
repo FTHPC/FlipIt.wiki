@@ -127,7 +127,7 @@ The configuration file `config.py` is used by `flipit-cc` and sets all the compi
 * `cc` - the compiler that you would normally use to compile the program
 * `verbose` - toggles the display of each of the 5 commands required to generate the object file (useful for debugging)
 
-When `matmul.c` is compiled by either method, `matmul.c.LLVM.txt` is generated. This is a log file that is used by the [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) to generate and visualize statistics based on fault injection runs. For more information about this see the [Analysis]() wiki page.
+When `matmul.c` is compiled by either method, `matmul.c.LLVM.txt` is generated. This is a log file that is used by the [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) to generate and visualize statistics based on fault injection runs. For more information about this see the [Analysis](https://github.com/aperson40/FlipIt/wiki/Analysis) wiki page.
 
 ### Countdown
 
@@ -147,4 +147,4 @@ Inside the `Makefile` we see two testing options `test-selection` and `test-all`
 *********
 
 ### Next Step
-At this point you should have a working understanding of how to add FlipIt to your code for fault injection. In order to make meaningful statements with fault injection, you require numerous fault injection trials. Our [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) will aid in understanding what happens to your code when faults are injected. A brief tutorial of how to use the analysis software can be found [here]().
+At this point you should have a working understanding of how to add FlipIt to your code for fault injection. In order to make meaningful statements with fault injection, you require numerous fault injection trials. Our [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) will aid in understanding what happens to your code when faults are injected. A brief tutorial of how to use the analysis software can be found [here](https://github.com/aperson40/FlipIt/wiki/Analysis).
