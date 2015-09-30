@@ -139,3 +139,12 @@ This routine instructs FlipIt to forgo the calculation of probabilities at each 
 
 ## MPI
 ### Jacobi
+
+This examples highlights how to use FlipIt for MPI applications. For this example to compile please modify `config.py` appropriately. The modifications to the main function are similar to the sequential examples with the exception that the MPI rank of each process is passed to `FLIPIT_Init`. Note that the seeds are the same. They are internally modified by FlipIt to generate different random numbers on each rank.
+
+Inside the `Makefile` we see two testing options `test-selection` and `test-all`. The latter has all MPI ranks faulty and can suffer 4 injection during the programs execution. `test-selection` uses FlipIt's command line arguments to say there is going to be one MPI rank generating faults `--numberFaulty 1` and that MPI rank is 3 `--faulty 3`. The following command allows injections on MPI ranks 1 and 2 `--numberFaulty 2 --faulty 1 2`. Currently `--numberFaulty` must appear before `--faulty`.
+
+*********
+
+### Next Step
+At this point you should have a working understanding of how to add FlipIt to your code for fault injection. In order to make meaningful statements with fault injection, you require numerous fault injection trials. Our [analysis software](https://github.com/aperson40/FlipIt/tree/master/scripts/analysis) will aid in understanding what happens to your code when faults are injected. A brief tutorial of how to use the analysis software can be found [here]().
