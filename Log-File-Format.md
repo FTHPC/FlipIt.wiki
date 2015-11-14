@@ -41,7 +41,7 @@ Function Name: matmul
 
 
 
-If a source file is not found, we display `__NF` for file not found. The type of injection for each fault site is defined as:
+If a source file is not found, we display `__NF` for file not found. This could be because `-g` is not used when compiling, or there is not a direct mapping to source code (e.g. allocating stack space). The type of injection for each fault site is defined as:
 * Arith-FP - injection is in a floating-point value
 * Pointer - injection is in a pointer
 * Arith-Fix - injection is in an integer type
